@@ -1,65 +1,133 @@
-import Image from "next/image";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import MenuSection from "@/components/MenuSection";
+import SnacksSection from "@/components/SnacksSection";
+import ComboSection from "@/components/ComboSection";
+import Footer from "@/components/Footer";
+
+const BurgerIcon = () => (
+  <svg viewBox="0 0 24 24" className="w-7 h-7" fill="currentColor">
+    <path d="M3 11h18c0-4.4-4-8-9-8s-9 3.6-9 8zM2 13h20v1.5c0 .8-.7 1.5-1.5 1.5h-17C2.7 16 2 15.3 2 14.5V13zM3 18h18c0 2.2-4 4-9 4s-9-1.8-9-4z" />
+  </svg>
+);
+
+const HotdogIcon = () => (
+  <svg viewBox="0 0 24 24" className="w-7 h-7" fill="currentColor">
+    <path d="M5 10c0-3.3 3.1-6 7-6s7 2.7 7 6H5zM4 12h16v2H4v-2zM6 16h12l-1 4H7l-1-4z" />
+  </svg>
+);
+
+const LavashIcon = () => (
+  <svg viewBox="0 0 24 24" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2">
+    <path d="M4 12h16M4 12c0 2 2 6 8 6s8-4 8-6M4 12c0-2 2-6 8-6s8 4 8 6" />
+  </svg>
+);
+
+const burgers = [
+  {
+    name: "Klassik",
+    type: "Smash Burger",
+    description:
+      "Bulochka, united sous, tuzlangan bodring, mol go'shti qiyma, pishloq, pomidor",
+    price: 46000,
+  },
+  {
+    name: "Qarsildoq piyozli",
+    type: "Smash Burger",
+    description:
+      "Bulochka, united sous, tuzlangan bodring, mol go'shti qiyma, pishloq, pomidor, qarsildoq piyoz",
+    price: 53000,
+    badge: "TOP",
+  },
+  {
+    name: "United",
+    type: "Smash Burger",
+    description:
+      "Bulochka, united sous, tuzlangan bodring, mol go'shti qiyma, mol go'shtli bekon, pishloq, pomidor",
+    price: 59000,
+    badge: "HIT",
+  },
+];
+
+const hotdogs = [
+  {
+    name: "Klassik",
+    type: "Hot-dog",
+    description:
+      "Bulochka, sosiska, aysberg, pomidor, bodring, united sous, ketchup",
+    price: 35000,
+  },
+  {
+    name: "Qarsildoq piyozli",
+    type: "Hot-dog",
+    description:
+      "Bulochka, sosiska, aysberg, pomidor, bodring, united sous, xot-dog uchun sous, krispi piyoz",
+    price: 35000,
+  },
+  {
+    name: "United",
+    type: "Hot-dog",
+    description:
+      "Bulochka, sosiska, mayonez, tuzlangan bodring, qarsildoq piyoz, mol go'shtli bekon, united sous",
+    price: 43000,
+    badge: "TOP",
+  },
+  {
+    name: "Longer",
+    type: "Hot-dog",
+    description:
+      "Bulochka, united sous, ketchup, tuzlangan bodring, yangi bodring, tovuqli stripslar, pomidor, aysberg salati",
+    price: 43000,
+  },
+];
+
+const lavash = [
+  {
+    name: "Lavash Tovuqli",
+    type: "Tovuqli lavash",
+    description:
+      "Lavash, tovuqli donar, pomidor, bodring, aysberg, oq sous, tomat sousi",
+    price: 39000,
+  },
+  {
+    name: "Lavash Mol go'shtli",
+    type: "Mol go'shtli lavash",
+    description:
+      "Lavash, donar go'shti, pomidor, bodring, aysberg, oq sous, tomat sousi",
+    price: 43000,
+    badge: "TOP",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <Navbar />
+      <Hero />
+      <div id="menu">
+        <MenuSection
+          id="burgers"
+          title="BURGERLAR"
+          icon={<BurgerIcon />}
+          items={burgers}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        <MenuSection
+          id="hotdogs"
+          title="HOT-DOGLAR"
+          icon={<HotdogIcon />}
+          items={hotdogs}
+          dark
+        />
+        <MenuSection
+          id="lavash"
+          title="LAVASHLAR"
+          icon={<LavashIcon />}
+          items={lavash}
+        />
+      </div>
+      <SnacksSection />
+      <ComboSection />
+      <Footer />
+    </>
   );
 }
